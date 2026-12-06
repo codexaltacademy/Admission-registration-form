@@ -1,0 +1,212 @@
+:root{
+    --bg-color:#090d16;
+    --card-bg:#131b2e;
+    --border-color:#233148;
+    --text-primary:#f8fafc;
+    --text-secondary:#94a3b8;
+    --accent-cyan:#38bdf8;
+    --accent-purple:#c084fc;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    background: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.form-card{
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 36px 32px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+}
+
+.form-card::before{
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent 70%, var(--accent-cyan), var(--accent-purple));
+    animation: spin 7s linear infinite;
+    z-index: 1;
+}
+
+.form-card::after{
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: var(--card-bg);
+    border-radius: 18px;
+    z-index: 2;
+}
+
+.form-content{
+    position: relative;
+    z-index: 3;
+}
+
+/* Header styling  */
+
+.form-header{
+    text-align: center;
+    margin: 28px;
+}
+
+.form-header h2{
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.form-header p{
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* Grid layout for form fields  */
+
+.form-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+}
+
+.full-width{
+    grid-column: span 2;
+}
+
+.input-group{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label{
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.input-field,
+.select-field{
+    width: 100%;
+    padding: 11px 14px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.select-field option{
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+.input-field:focus,
+.select-field:focus{
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+    background: rgba(15, 23, 42, 0.9);
+}
+
+.input-field::placeholder{
+    color: #475569;
+}
+
+/* file upload customization  */
+
+.file-input{
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.file-input::file-selector-button{
+    background: var(--border-color);
+    color: var(--text-primary);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-right: 10px;
+    transition: background 0.2s ease;
+}
+
+.file-input::file-selector-button:hover{
+    background: var(--accent-cyan);
+    color: #000;
+}
+
+/* Submit button  */
+
+.submit-btn{
+    width: 100%;
+    padding: 14px;
+    margin-top: 24px;
+    background: linear-gradient(135deg, var(--accent-cyan), #2563eb);
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+}
+
+.submit-btn:hover{
+    opacity: 0.95;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+}
+
+.submit-btn:active{
+    transform: translateY(0);
+}
+
+@keyframes spin{
+    0%{
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+/* responsive design  */
+
+@media (max-width:580px){
+    .form-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .full-width{
+        grid-column: span 1;
+    }
+}
